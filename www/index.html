@@ -1966,7 +1966,6 @@
         const userId = tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.id : 0;
         const resp = await fetch(`${STARS_API_URL.replace(/\/$/, '')}/create-invoice`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ userId })
         });
         const data = await resp.json();
