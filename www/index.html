@@ -63,10 +63,9 @@
     }
     .compass-grid {
       background-image:
-        radial-gradient(circle at center, rgba(229, 193, 88, 0.14) 0%, transparent 68%),
-        linear-gradient(to right, rgba(229, 193, 88, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(229, 193, 88, 0.08) 1px, transparent 1px);
-      background-size: 100% 100%, 25% 25%, 25% 25%;
+        radial-gradient(circle at center, rgba(229, 193, 88, 0.16) 0%, rgba(229, 193, 88, 0.04) 45%, transparent 72%),
+        linear-gradient(to right, transparent 49.5%, rgba(229, 193, 88, 0.12) 49.5%, rgba(229, 193, 88, 0.12) 50.5%, transparent 50.5%),
+        linear-gradient(to bottom, transparent 49.5%, rgba(229, 193, 88, 0.12) 49.5%, rgba(229, 193, 88, 0.12) 50.5%, transparent 50.5%);
     }
   </style>
 </head>
@@ -103,6 +102,12 @@
           <span id="musicLabel" class="hidden sm:inline">Мелодия</span>
         </button>
 
+        <!-- Pro / Monetization modal button -->
+        <button id="proBtn" type="button" class="glass-panel px-2.5 py-2 rounded-full text-amber-300 hover:border-amber-300/60 transition flex items-center gap-1.5 text-xs font-medium" aria-label="Оракул Pro" title="Безлимит и поддержка">
+          <i data-lucide="crown" class="w-4 h-4"></i>
+          <span id="proBtnLabel" class="hidden sm:inline">Pro</span>
+        </button>
+
         <!-- Sound toggle -->
         <button id="soundToggleBtn" type="button" class="glass-panel p-2 rounded-full text-amber-200/80 hover:text-amber-200 hover:border-amber-300/40 transition" aria-label="Переключить звук" title="Звук оракула">
           <i id="soundIcon" data-lucide="volume-2" class="w-4 h-4"></i>
@@ -131,8 +136,23 @@
     <main class="flex-1">
       <!-- TAB 1: ORACLE -->
       <section id="tab-oracle" class="space-y-6">
-        <!-- Category Filter -->
-        <div class="flex flex-wrap items-center justify-center gap-2" id="categoryBar"></div>
+        <!-- Category Filter & Soundscape / Pro Spread Bar -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-center gap-2" id="categoryBar"></div>
+          <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+            <div class="glass-panel rounded-full px-2 py-1 flex items-center gap-1" id="soundscapeBar" title="Звуковая атмосфера"></div>
+            <button id="askPersonalToggleBtn" type="button" class="glass-panel rounded-full px-3 py-1.5 flex items-center gap-1.5 text-amber-200 hover:border-amber-300/50 transition">
+              <i data-lucide="message-circle-question" class="w-3.5 h-3.5 text-amber-300"></i>
+              <span>Личный вопрос Оракулу</span>
+              <span id="askProBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-400/20 text-amber-300">PRO</span>
+            </button>
+            <button id="spreadModeBtn" type="button" class="glass-panel rounded-full px-3 py-1.5 flex items-center gap-1.5 text-amber-200 hover:border-amber-300/50 transition">
+              <i data-lucide="layers" class="w-3.5 h-3.5 text-amber-300"></i>
+              <span>Расклад «Тройка Пути»</span>
+              <span id="spreadProBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-400/20 text-amber-300">PRO</span>
+            </button>
+          </div>
+        </div>
 
         <!-- Interactive Oracle Observatory Stage -->
         <div class="glass-panel rounded-3xl p-5 sm:p-8 relative overflow-hidden">
@@ -144,17 +164,23 @@
                   <span>Компас состояния</span>
                   <span id="compassStateLabel" class="text-amber-300">Баланс</span>
                 </div>
-                <div id="astralCompass" class="relative w-full aspect-square rounded-2xl compass-grid border border-amber-300/30 bg-indigo-950/60 cursor-crosshair touch-none select-none overflow-hidden" role="slider" aria-label="Компас внутреннего состояния">
-                  <span class="absolute top-1.5 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-wider text-amber-200/70 pointer-events-none">Решимость</span>
-                  <span class="absolute bottom-1.5 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-wider text-indigo-200/60 pointer-events-none">Сомнение</span>
-                  <span class="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] uppercase tracking-wider text-indigo-200/60 pointer-events-none [writing-mode:vertical-rl] rotate-180">Тишина</span>
-                  <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] uppercase tracking-wider text-amber-200/70 pointer-events-none [writing-mode:vertical-rl]">Действие</span>
+                <div id="astralCompass" class="relative w-full aspect-square rounded-full compass-grid border-2 border-amber-300/35 bg-indigo-950/65 cursor-crosshair touch-none select-none overflow-hidden shadow-[inset_0_0_28px_rgba(229,193,88,0.12)]" role="slider" aria-label="Компас внутреннего состояния">
+                  <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(229,193,88,0.14)" stroke-width="0.6" stroke-dasharray="2 2" />
+                    <circle cx="50" cy="50" r="22" fill="none" stroke="rgba(229,193,88,0.18)" stroke-width="0.6" />
+                    <circle cx="50" cy="50" r="7" fill="none" stroke="rgba(229,193,88,0.2)" stroke-width="0.5" />
+                  </svg>
+                  <span class="absolute top-2.5 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-wider text-amber-200/80 pointer-events-none">Решимость</span>
+                  <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-wider text-indigo-200/65 pointer-events-none">Сомнение</span>
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[10px] uppercase tracking-wider text-indigo-200/65 pointer-events-none [writing-mode:vertical-rl] rotate-180">Тишина</span>
+                  <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] uppercase tracking-wider text-amber-200/80 pointer-events-none [writing-mode:vertical-rl]">Действие</span>
 
-                  <!-- Crosshair & Star Marker -->
-                  <div id="compassStar" class="absolute w-6 h-6 -ml-3 -mt-3 pointer-events-none transition-transform duration-75" style="left: 50%; top: 50%;">
-                    <div class="w-full h-full rounded-full bg-amber-300/25 border border-amber-200 flex items-center justify-center shadow-[0_0_14px_rgba(252,211,77,0.8)]">
-                      <div class="w-2 h-2 rounded-full bg-amber-200"></div>
-                    </div>
+                  <!-- Glowing Star Marker -->
+                  <div id="compassStar" class="absolute w-8 h-8 -ml-4 -mt-4 pointer-events-none transition-transform duration-75 flex items-center justify-center" style="left: 50%; top: 50%; filter: drop-shadow(0 0 8px rgba(252, 211, 77, 0.9));">
+                    <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" aria-hidden="true">
+                      <path d="M12 1.5L14.6 9.4L22.5 12L14.6 14.6L12 22.5L9.4 14.6L1.5 12L9.4 9.4L12 1.5Z" fill="#f9e498" stroke="#c89b3c" stroke-width="0.9" />
+                      <circle cx="12" cy="12" r="2.2" fill="#fffbeb" />
+                    </svg>
                   </div>
                 </div>
                 <p class="text-[11px] text-indigo-200/65 text-center mt-2">
@@ -193,6 +219,11 @@
                   <span id="drawBtnText">Получить совет Оракула</span>
                 </button>
 
+                <button id="rewardedAdBtn" type="button" class="hidden px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-indigo-900/80 hover:bg-indigo-800/90 text-amber-200 border border-amber-300/45 shadow-md transition flex items-center gap-2">
+                  <i data-lucide="play-circle" class="w-4 h-4 text-amber-300"></i>
+                  <span>Открыть 4-й бонусный совет (реклама)</span>
+                </button>
+
                 <div id="countdownBox" class="hidden text-xs text-amber-200/80 bg-indigo-950/70 border border-amber-300/20 rounded-xl px-4 py-2 flex items-center gap-2">
                   <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-300"></i>
                   <span>Новые 3 совета откроются через <strong id="countdownTimer" class="font-mono text-amber-200">00:00:00</strong></span>
@@ -201,8 +232,38 @@
             </div>
           </div>
 
+          <!-- Personal Question Panel (Pro) -->
+          <div id="personalQuestionPanel" class="hidden mt-6 pt-6 border-t border-amber-300/15 text-left space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-serif-display text-xl sm:text-2xl font-bold text-amber-100 flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
+                <span>Задайте свой вопрос Оракулу</span>
+              </h3>
+              <button id="closePersonalBtn" type="button" class="text-xs text-indigo-200/70 hover:text-white">Скрыть</button>
+            </div>
+            <p class="text-xs text-indigo-200/75">
+              Опишите ситуацию или вопрос — Оракул учтёт ваш текущий <strong>Компас состояния</strong> и даст персональный разбор.
+            </p>
+            <div class="flex flex-wrap items-center gap-2 text-xs" id="personalHorizonBar">
+              <span class="text-indigo-200/70">Горизонт:</span>
+              <button type="button" data-horizon="day" class="horizon-btn px-3 py-1 rounded-full bg-amber-300 text-indigo-950 font-semibold transition">Сегодня</button>
+              <button type="button" data-horizon="week" class="horizon-btn px-3 py-1 rounded-full glass-panel text-indigo-200/80 hover:text-white transition">На неделю</button>
+              <button type="button" data-horizon="month" class="horizon-btn px-3 py-1 rounded-full glass-panel text-indigo-200/80 hover:text-white transition">На месяц</button>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input id="personalQuestionInput" type="text" maxlength="220" placeholder="Например: Стоит ли мне менять работу в этом месяце?" class="flex-1 bg-indigo-950/85 border border-amber-300/30 focus:border-amber-300/70 rounded-2xl px-4 py-3 text-sm text-amber-50 placeholder-indigo-200/40 focus:outline-none" />
+              <button id="submitPersonalBtn" type="button" class="px-5 py-3 rounded-2xl font-semibold text-sm bg-gradient-to-r from-amber-300 to-yellow-500 text-indigo-950 hover:brightness-105 active:scale-[0.98] transition shrink-0 flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Получить ответ</span>
+              </button>
+            </div>
+            <div id="personalAnswerContainer" class="hidden pt-2"></div>
+          </div>
+
           <!-- Active / Latest Revealed Card -->
           <div id="activeCardContainer" class="hidden mt-7 text-left"></div>
+          <!-- Pro 3-Card Spread Container -->
+          <div id="spreadContainer" class="hidden mt-7 text-left space-y-4"></div>
         </div>
 
         <!-- Today's Constellation & Drawn Cards -->
@@ -239,9 +300,77 @@
           <h2 class="font-serif-display text-2xl font-bold text-amber-100">Хроника прошлых дней</h2>
           <span class="text-xs text-indigo-200/70">Последние 14 дней с вашими шагами</span>
         </div>
+        <div id="soulAnalyticsBox" class="glass-panel rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4"></div>
         <div id="historyList" class="space-y-4"></div>
       </section>
     </main>
+
+    <!-- Rewarded Ad Preview Modal -->
+    <div id="adModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+      <div class="glass-panel rounded-3xl max-w-sm w-full p-6 text-center space-y-4 border border-amber-300/40">
+        <div class="w-12 h-12 rounded-full bg-amber-400/20 text-amber-300 flex items-center justify-center mx-auto">
+          <i data-lucide="sparkles" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-serif-display text-2xl font-bold text-amber-100">Бонусный совет</h3>
+        <p class="text-xs sm:text-sm text-indigo-100/80 leading-relaxed">
+          Здесь воспроизводится короткий видеоролик AdMob (Rewarded Video). После подключения вашего AdMob ID просмотр будет приносить доход.
+        </p>
+        <div class="text-sm font-mono text-amber-300" id="adCountdownText">Награда через 5 сек...</div>
+        <div class="flex gap-2 justify-center pt-1">
+          <button id="adClaimBtn" type="button" disabled class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-amber-300 text-indigo-950 disabled:opacity-40 disabled:cursor-not-allowed transition">
+            Получить 4-й совет
+          </button>
+          <button id="adCancelBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm text-indigo-200/80 hover:bg-white/10 transition">
+            Закрыть
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pro / Support Modal -->
+    <div id="proModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+      <div class="glass-panel rounded-3xl max-w-md w-full p-6 space-y-4 border border-amber-300/40">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif-display text-2xl font-bold text-amber-100 flex items-center gap-2">
+            <i data-lucide="crown" class="w-5 h-5 text-amber-300"></i>
+            <span>Оракул Pro</span>
+          </h3>
+          <button id="proCloseBtn" type="button" class="p-1.5 rounded-lg text-indigo-200/70 hover:text-white hover:bg-white/10 transition" aria-label="Закрыть">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <p class="text-xs sm:text-sm text-indigo-100/85 leading-relaxed">
+          Превратите ежедневный ритуал в глубокую практику самопознания без рекламы и ограничений:
+        </p>
+        <div class="rounded-2xl bg-indigo-950/70 border border-amber-300/20 p-4 space-y-2.5 text-xs text-indigo-100/90">
+          <div class="flex items-start gap-2"><i data-lucide="message-circle-question" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i><span><strong>Личный вопрос Оракулу</strong> — задайте свою конкретную ситуацию и получите персональный разбор + шаг на 24 часа</span></div>
+          <div class="flex items-start gap-2"><i data-lucide="layers" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i><span><strong>Расклад «Тройка Пути»</strong> — 3 связанные карты (Прошлое · Настоящее · Шаг) за один ритуал</span></div>
+          <div class="flex items-start gap-2"><i data-lucide="music" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i><span><strong>3 звуковых мира</strong> — Ночной дождь и Тибетские чаши в дополнение к Космосу</span></div>
+          <div class="flex items-start gap-2"><i data-lucide="compass" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i><span><strong>Карта вашей души</strong> — визуальная аналитика ваших состояний и откликов в Истории</span></div>
+          <div class="flex items-start gap-2"><i data-lucide="image" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i><span><strong>Открытки для Stories / Telegram</strong> — экспорт любой карты в стильный PNG</span></div>
+          <div class="flex items-start gap-2"><i data-lucide="infinity" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i><span><strong>Безлимитные советы</strong> и полное отсутствие рекламы</span></div>
+        </div>
+        <div class="space-y-2 pt-1">
+          <a id="proPayLink" href="https://example.com" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-amber-300 to-yellow-500 text-indigo-950 flex items-center justify-center gap-2 hover:brightness-105 transition">
+            <span>Перейти к оплате (укажите свою ссылку)</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+          <div id="proCodeForm" class="pt-2 border-t border-white/10 space-y-2">
+            <label for="proCodeInput" class="block text-[11px] text-indigo-200/75">Уже оплатили? Введите код активации:</label>
+            <div class="flex gap-2">
+              <input id="proCodeInput" type="text" placeholder="ORACLE-PRO-2026" class="flex-1 bg-indigo-950/85 border border-amber-300/25 focus:border-amber-300/60 rounded-xl px-3 py-2 text-xs text-amber-50 uppercase placeholder-indigo-200/35 focus:outline-none" />
+              <button id="proActivateBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-300/35 transition shrink-0">
+                Активировать
+              </button>
+            </div>
+          </div>
+          <div id="proActiveStatus" class="hidden pt-2 border-t border-white/10 flex items-center justify-between text-xs text-emerald-300">
+            <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4"></i>Pro-доступ активирован</span>
+            <button id="proDeactivateBtn" type="button" class="text-indigo-200/60 hover:text-white underline">Сбросить</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- Toast Notification -->
     <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
@@ -255,6 +384,13 @@
   <script>
     const MAX_DAILY_ADVICES = 3;
     const STORAGE_KEY = 'oracle_daily_app_v1';
+    // Вставьте сюда ваш реальный AdMob Rewarded Unit ID и ссылку на оплату/донат (Boosty, Stripe, Monobank и т.д.)
+    const ADMOB_REWARDED_ID = '';
+    const PAYMENT_URL = 'https://example.com';
+    // Опционально: URL вашего сервера/API (OpenAI/Gemini), если захотите подключить живую нейросеть
+    const AI_ORACLE_ENDPOINT = '';
+    // Список рабочих кодов активации (выдавайте их покупателям после оплаты)
+    const VALID_PRO_CODES = ['ORACLE-PRO-2026', 'ORACLE-GOLD-777', 'STAR-KEY-01', 'STAR-KEY-02'];
 
     const CATEGORIES = [
       { id: 'all', label: 'Все сферы' },
@@ -335,7 +471,10 @@
         favorites: [],
         history: [],
         soundEnabled: true,
-        musicEnabled: true
+        musicEnabled: true,
+        bonusUnlockedToday: false,
+        proUnlocked: false,
+        soundscape: 'cosmos'
       };
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -361,7 +500,10 @@
           favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
           history,
           soundEnabled: typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : true,
-          musicEnabled: typeof parsed.musicEnabled === 'boolean' ? parsed.musicEnabled : true
+          musicEnabled: typeof parsed.musicEnabled === 'boolean' ? parsed.musicEnabled : true,
+          bonusUnlockedToday: date === parsed.date ? Boolean(parsed.bonusUnlockedToday) : false,
+          proUnlocked: Boolean(parsed.proUnlocked),
+          soundscape: ['cosmos', 'rain', 'bowls'].includes(parsed.soundscape) ? parsed.soundscape : 'cosmos'
         };
       } catch (e) {
         return fallback;
@@ -447,6 +589,27 @@
       osc.stop(now + 2.5);
     }
 
+    let rainNoiseNode = null;
+    function playSingingBowl(freq) {
+      if (!audioCtx || !musicMasterGain || !musicPlaying) return;
+      const now = audioCtx.currentTime;
+      [1, 2.756, 5.404].forEach((ratio, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq * ratio, now);
+        const amp = idx === 0 ? 0.04 : (idx === 1 ? 0.015 : 0.005);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(amp, now + 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 5.2);
+        osc.connect(gain);
+        gain.connect(musicMasterGain);
+        if (musicDelayNode) gain.connect(musicDelayNode);
+        osc.start(now);
+        osc.stop(now + 5.3);
+      });
+    }
+
     function startAmbientMusic() {
       if (!state.musicEnabled || musicPlaying) return;
       try {
@@ -475,16 +638,48 @@
         fbGain.connect(musicDelayNode);
         delayFilter.connect(musicMasterGain);
 
+        if (state.soundscape === 'rain') {
+          const bufSize = ctx.sampleRate * 2;
+          const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+          rainNoiseNode = ctx.createBufferSource();
+          rainNoiseNode.buffer = buf;
+          rainNoiseNode.loop = true;
+          const rainFilter = ctx.createBiquadFilter();
+          rainFilter.type = 'bandpass';
+          rainFilter.frequency.setValueAtTime(750, ctx.currentTime);
+          rainFilter.Q.setValueAtTime(0.6, ctx.currentTime);
+          const rainGain = ctx.createGain();
+          rainGain.gain.setValueAtTime(0.032, ctx.currentTime);
+          rainNoiseNode.connect(rainFilter);
+          rainFilter.connect(rainGain);
+          rainGain.connect(musicMasterGain);
+          rainNoiseNode.start();
+        }
+
         musicPlaying = true;
+        const bowlFreqs = [174, 285, 396, 417, 528];
         const tick = () => {
           if (!musicPlaying || !state.musicEnabled) return;
-          if (musicStep % 4 === 0) {
-            const chordIdx = Math.floor(musicStep / 4) % AMBIENT_CHORDS.length;
-            playAmbientChord(AMBIENT_CHORDS[chordIdx]);
-          }
-          const note = AMBIENT_MELODY[musicStep % AMBIENT_MELODY.length];
-          if (musicStep % 2 === 0 || Math.random() > 0.35) {
-            playAmbientNote(note);
+          if (state.soundscape === 'bowls') {
+            if (musicStep % 2 === 0) {
+              playSingingBowl(bowlFreqs[Math.floor(musicStep / 2) % bowlFreqs.length]);
+            }
+          } else if (state.soundscape === 'rain') {
+            if (musicStep % 2 === 0) {
+              const note = AMBIENT_MELODY[musicStep % AMBIENT_MELODY.length] * 0.5;
+              playAmbientNote(note);
+            }
+          } else {
+            if (musicStep % 4 === 0) {
+              const chordIdx = Math.floor(musicStep / 4) % AMBIENT_CHORDS.length;
+              playAmbientChord(AMBIENT_CHORDS[chordIdx]);
+            }
+            const note = AMBIENT_MELODY[musicStep % AMBIENT_MELODY.length];
+            if (musicStep % 2 === 0 || Math.random() > 0.35) {
+              playAmbientNote(note);
+            }
           }
           musicStep++;
         };
@@ -497,6 +692,10 @@
 
     function stopAmbientMusic() {
       musicPlaying = false;
+      if (rainNoiseNode) {
+        try { rainNoiseNode.stop(); } catch (e) {}
+        rainNoiseNode = null;
+      }
       if (musicLoopTimer) {
         clearInterval(musicLoopTimer);
         musicLoopTimer = null;
@@ -608,8 +807,9 @@
       if (state.date !== today) {
         state = loadState();
       }
-      if (state.drawnToday.length >= MAX_DAILY_ADVICES) {
-        showToast('На сегодня лимит в 3 совета исчерпан');
+      const limit = getDailyLimit();
+      if (state.drawnToday.length >= limit) {
+        showToast('На сегодня лимит советов исчерпан');
         return;
       }
 
@@ -658,19 +858,25 @@
       const formatted = formatReadableDate(state.date);
       dateEl.textContent = formatted.charAt(0).toUpperCase() + formatted.slice(1);
 
-      const remaining = Math.max(0, MAX_DAILY_ADVICES - state.drawnToday.length);
+      const limit = getDailyLimit();
+      const remaining = state.proUnlocked ? 99 : Math.max(0, limit - state.drawnToday.length);
       const orbsEl = document.getElementById('headerOrbs');
       orbsEl.innerHTML = '';
-      for (let i = 0; i < MAX_DAILY_ADVICES; i++) {
+      if (state.proUnlocked) {
+        document.getElementById('headerRemainingText').textContent = 'PRO ∞';
+      } else {
+        for (let i = 0; i < limit; i++) {
         const dot = document.createElement('span');
         const isAvailable = i < remaining;
         dot.className = isAvailable
           ? 'w-2.5 h-2.5 rounded-full bg-amber-300 shadow-[0_0_8px_rgba(252,211,77,0.8)]'
           : 'w-2.5 h-2.5 rounded-full bg-indigo-400/25 border border-indigo-300/20';
-        orbsEl.appendChild(dot);
+          orbsEl.appendChild(dot);
+        }
+        document.getElementById('headerRemainingText').textContent = `${remaining}/${limit}`;
       }
-
-      document.getElementById('headerRemainingText').textContent = `${remaining}/${MAX_DAILY_ADVICES}`;
+      const proLbl = document.getElementById('proBtnLabel');
+      if (proLbl) proLbl.textContent = state.proUnlocked ? 'Pro ∞' : 'Pro';
 
       const soundIcon = document.getElementById('soundIcon');
       soundIcon.setAttribute('data-lucide', state.soundEnabled ? 'volume-2' : 'volume-x');
@@ -743,6 +949,9 @@
             <button type="button" class="fav-action p-2 rounded-xl hover:bg-white/10 transition ${isFav ? 'text-amber-300' : 'text-indigo-200/70 hover:text-amber-200'}" title="${isFav ? 'Убрать из избранного' : 'В избранное'}" aria-label="В избранное">
               <i data-lucide="bookmark" class="w-4 h-4 ${isFav ? 'fill-current' : ''}"></i>
             </button>
+            <button type="button" class="share-png-action p-2 rounded-xl text-indigo-200/70 hover:text-amber-200 hover:bg-white/10 transition" title="Скачать открытку PNG (Pro)" aria-label="Скачать открытку">
+              <i data-lucide="image" class="w-4 h-4"></i>
+            </button>
             <button type="button" class="copy-action p-2 rounded-xl text-indigo-200/70 hover:text-amber-200 hover:bg-white/10 transition" title="Копировать" aria-label="Копировать">
               <i data-lucide="copy" class="w-4 h-4"></i>
             </button>
@@ -802,6 +1011,7 @@
 
       wrap.querySelector('.fav-action').addEventListener('click', () => toggleFavorite(item.id));
       wrap.querySelector('.copy-action').addEventListener('click', () => copyItemText(item));
+      wrap.querySelector('.share-png-action').addEventListener('click', () => exportCardPng(item));
       return wrap;
     }
 
@@ -860,34 +1070,44 @@
     }
 
     function renderOracleStage() {
-      const remaining = Math.max(0, MAX_DAILY_ADVICES - state.drawnToday.length);
+      const limit = getDailyLimit();
+      const remaining = state.proUnlocked ? 99 : Math.max(0, limit - state.drawnToday.length);
       const drawBtn = document.getElementById('drawBtn');
       const drawBtnText = document.getElementById('drawBtnText');
       const orbBtn = document.getElementById('oracleOrbBtn');
       const heading = document.getElementById('stageHeading');
       const subtext = document.getElementById('stageSubtext');
       const countdownBox = document.getElementById('countdownBox');
+      const rewardedAdBtn = document.getElementById('rewardedAdBtn');
 
       if (remaining > 0) {
         drawBtn.disabled = false;
         orbBtn.disabled = false;
         orbBtn.classList.remove('opacity-60', 'cursor-default');
         orbBtn.classList.add('cursor-pointer');
-        drawBtnText.textContent = state.drawnToday.length === 0
-          ? 'Получить первый совет дня'
-          : `Получить совет (осталось ${remaining})`;
+        drawBtnText.textContent = state.proUnlocked
+          ? 'Получить совет Оракула (Pro)'
+          : (state.drawnToday.length === 0 ? 'Получить первый совет дня' : `Получить совет (осталось ${remaining})`);
         heading.textContent = state.drawnToday.length === 0 ? 'Спросите Оракула' : 'Готовы к следующему совету?';
-        subtext.textContent = `Удерживайте медальон для настройки или нажмите кнопку (осталось ${remaining}).`;
+        subtext.textContent = state.proUnlocked
+          ? 'Режим Pro активен — открывайте советы без ограничений.'
+          : `Удерживайте медальон для настройки или нажмите кнопку (осталось ${remaining}).`;
         countdownBox.classList.add('hidden');
+        rewardedAdBtn.classList.add('hidden');
       } else {
         drawBtn.disabled = true;
         orbBtn.disabled = true;
         orbBtn.classList.add('opacity-60', 'cursor-default');
         orbBtn.classList.remove('cursor-pointer');
-        drawBtnText.textContent = 'На сегодня все 3 совета получены';
+        drawBtnText.textContent = `На сегодня все ${limit} совета получены`;
         heading.textContent = 'Созвездие дня собрано';
-        subtext.textContent = 'Возвращайтесь завтра за новой тройкой советов, а пока запишите свой отклик ниже.';
+        subtext.textContent = 'Возвращайтесь завтра за новой тройкой советов или откройте бонусный совет.';
         countdownBox.classList.remove('hidden');
+        if (!state.bonusUnlockedToday) {
+          rewardedAdBtn.classList.remove('hidden');
+        } else {
+          rewardedAdBtn.classList.add('hidden');
+        }
       }
 
       const activeContainer = document.getElementById('activeCardContainer');
@@ -1043,11 +1263,198 @@
       if (el) el.textContent = `${h}:${m}:${s}`;
     }
 
+    function openProModal() {
+      syncProModalUI();
+      const pm = document.getElementById('proModal');
+      pm.classList.remove('hidden');
+      pm.classList.add('flex');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderSoundscapes() {
+      const bar = document.getElementById('soundscapeBar');
+      if (!bar) return;
+      const scopes = [
+        { id: 'cosmos', label: 'Космос', pro: false },
+        { id: 'rain', label: 'Дождь', pro: true },
+        { id: 'bowls', label: 'Чаши', pro: true }
+      ];
+      bar.innerHTML = '';
+      scopes.forEach(sc => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const active = state.soundscape === sc.id;
+        const locked = sc.pro && !state.proUnlocked;
+        btn.className = active
+          ? 'px-2.5 py-1 rounded-full bg-amber-300 text-indigo-950 font-semibold transition'
+          : 'px-2.5 py-1 rounded-full text-indigo-200/80 hover:text-white transition flex items-center gap-1';
+        btn.innerHTML = locked ? `<span>${sc.label}</span><i data-lucide="lock" class="w-3 h-3 text-amber-300"></i>` : sc.label;
+        btn.addEventListener('click', () => {
+          if (locked) {
+            openProModal();
+            return;
+          }
+          state.soundscape = sc.id;
+          saveState();
+          if (musicPlaying) {
+            stopAmbientMusic();
+            startAmbientMusic();
+          }
+          renderSoundscapes();
+          if (window.lucide) window.lucide.createIcons();
+          showToast(`Атмосфера: ${sc.label}`);
+        });
+        bar.appendChild(btn);
+      });
+
+      const badge = document.getElementById('spreadProBadge');
+      if (badge) badge.classList.toggle('hidden', state.proUnlocked);
+      const askBadge = document.getElementById('askProBadge');
+      if (askBadge) askBadge.classList.toggle('hidden', state.proUnlocked);
+    }
+
+    function exportCardPng(item) {
+      if (!state.proUnlocked) {
+        openProModal();
+        return;
+      }
+      try {
+        const cv = document.createElement('canvas');
+        cv.width = 1080;
+        cv.height = 1350;
+        const c = cv.getContext('2d');
+        const grad = c.createRadialGradient(540, 260, 40, 540, 675, 900);
+        grad.addColorStop(0, '#232659');
+        grad.addColorStop(0.55, '#10122a');
+        grad.addColorStop(1, '#070812');
+        c.fillStyle = grad;
+        c.fillRect(0, 0, 1080, 1350);
+
+        c.strokeStyle = 'rgba(229, 193, 88, 0.45)';
+        c.lineWidth = 3;
+        c.strokeRect(48, 48, 984, 1254);
+
+        c.fillStyle = '#e5c158';
+        c.font = '600 28px Georgia, serif';
+        c.textAlign = 'center';
+        c.fillText('ОРАКУЛ ДНЯ · ' + (CATEGORY_LABELS[item.category] || '').toUpperCase(), 540, 140);
+
+        c.fillStyle = '#f9e498';
+        c.font = 'bold 58px Georgia, serif';
+        c.fillText(item.title, 540, 270);
+
+        function wrapText(text, x, y, maxW, lineH, font, color) {
+          c.font = font;
+          c.fillStyle = color;
+          const words = text.split(' ');
+          let line = '';
+          let curY = y;
+          for (let i = 0; i < words.length; i++) {
+            const test = line + words[i] + ' ';
+            if (c.measureText(test).width > maxW && i > 0) {
+              c.fillText(line.trim(), x, curY);
+              line = words[i] + ' ';
+              curY += lineH;
+            } else {
+              line = test;
+            }
+          }
+          c.fillText(line.trim(), x, curY);
+          return curY;
+        }
+
+        const afterAdvice = wrapText(item.advice, 540, 400, 840, 52, '34px Inter, sans-serif', '#e8e6f3');
+        const quoteY = Math.max(afterAdvice + 130, 780);
+        wrapText('«' + item.quote + '»', 540, quoteY, 820, 54, 'italic 40px Georgia, serif', '#f5d982');
+        c.fillStyle = '#c89b3c';
+        c.font = '28px Inter, sans-serif';
+        c.fillText('— ' + item.author, 540, quoteY + 180);
+
+        const a = document.createElement('a');
+        a.download = `oracle-${item.id}.png`;
+        a.href = cv.toDataURL('image/png');
+        a.click();
+        showToast('Открытка PNG скачана');
+      } catch (e) {
+        showToast('Не удалось создать открытку');
+      }
+    }
+
+    function runProSpread() {
+      if (!state.proUnlocked) {
+        openProModal();
+        return;
+      }
+      const shuffled = [...ORACLE_DECK].sort(() => Math.random() - 0.5).slice(0, 3);
+      const roles = ['Прошлое · Источник', 'Настоящее · Опора', 'Будущее · Следующий шаг'];
+      const sc = document.getElementById('spreadContainer');
+      sc.classList.remove('hidden');
+      sc.innerHTML = `
+        <div class="flex items-center justify-between border-b border-amber-300/20 pb-2">
+          <h3 class="font-serif-display text-2xl font-bold text-amber-200">Расклад «Тройка Пути»</h3>
+          <button id="closeSpreadBtn" type="button" class="text-xs text-indigo-200/70 hover:text-white">Скрыть</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="spreadCardsGrid"></div>
+      `;
+      const grid = sc.querySelector('#spreadCardsGrid');
+      shuffled.forEach((item, idx) => {
+        const el = document.createElement('div');
+        el.className = 'card-reveal rounded-2xl bg-indigo-950/75 border border-amber-300/35 p-4 space-y-2';
+        el.innerHTML = `
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">${roles[idx]}</div>
+          <div class="font-serif-display text-xl font-bold text-amber-100">${item.title}</div>
+          <p class="text-xs text-indigo-100/85 leading-relaxed">${item.advice}</p>
+          <div class="text-[11px] italic text-amber-200/80 pt-2 border-t border-white/10">«${item.quote}» — ${item.author}</div>
+        `;
+        grid.appendChild(el);
+      });
+      sc.querySelector('#closeSpreadBtn').addEventListener('click', () => sc.classList.add('hidden'));
+      playChime();
+    }
+
+    function renderSoulAnalytics() {
+      const box = document.getElementById('soulAnalyticsBox');
+      if (!box) return;
+      const allEntries = [...state.drawnToday, ...state.history.flatMap(d => d.items || [])];
+      if (!state.proUnlocked) {
+        box.innerHTML = `
+          <div class="space-y-1">
+            <div class="text-sm font-semibold text-amber-200 flex items-center gap-2">
+              <i data-lucide="compass" class="w-4 h-4 text-amber-300"></i>
+              <span>Карта вашей души (Pro)</span>
+            </div>
+            <p class="text-xs text-indigo-200/75">Аналитика ваших состояний по Компасу и откликам за все дни (${allEntries.length} записей).</p>
+          </div>
+          <button id="unlockAnalyticsBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-amber-400/20 text-amber-200 border border-amber-300/35 hover:bg-amber-400/30 transition shrink-0">Открыть в Pro</button>
+        `;
+        box.querySelector('#unlockAnalyticsBtn').addEventListener('click', openProModal);
+        return;
+      }
+
+      const avgX = allEntries.length ? allEntries.reduce((a, e) => a + (e.coords ? e.coords.x : 0), 0) / allEntries.length : 0;
+      const avgY = allEntries.length ? allEntries.reduce((a, e) => a + (e.coords ? e.coords.y : 0), 0) / allEntries.length : 0;
+      const dominant = describeCompassState(avgX, avgY);
+      box.innerHTML = `
+        <div class="space-y-1">
+          <div class="text-sm font-semibold text-amber-200 flex items-center gap-2">
+            <i data-lucide="compass" class="w-4 h-4 text-amber-300"></i>
+            <span>Карта вашей души · ${allEntries.length} карт</span>
+          </div>
+          <p class="text-xs text-indigo-100/80">Ваш преобладающий вектор состояния: <strong class="text-amber-300">${dominant}</strong>.</p>
+        </div>
+        <div class="text-xs text-indigo-200/75 bg-indigo-950/70 px-3 py-2 rounded-xl border border-amber-300/20">
+          Энергия: <strong>${avgX >= 0 ? '+' : ''}${avgX.toFixed(2)}</strong> · Ясность: <strong>${avgY >= 0 ? '+' : ''}${avgY.toFixed(2)}</strong>
+        </div>
+      `;
+    }
+
     function renderAll() {
       renderHeader();
       renderCategories();
+      renderSoundscapes();
       renderOracleStage();
       renderFavorites();
+      renderSoulAnalytics();
       renderHistory();
       updateTabsUI();
       if (window.lucide) {
@@ -1066,12 +1473,18 @@
         const rect = box.getBoundingClientRect();
         const clientX = e.touches ? e.touches[0].clientX : e.clientX;
         const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        const nx = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-        const ny = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
-        compassCoords.x = (nx - 0.5) * 2;
-        compassCoords.y = (0.5 - ny) * 2;
-        star.style.left = `${nx * 100}%`;
-        star.style.top = `${ny * 100}%`;
+        let dx = ((clientX - rect.left) / rect.width - 0.5) * 2;
+        let dy = (0.5 - (clientY - rect.top) / rect.height) * 2;
+        const dist = Math.hypot(dx, dy);
+        const maxR = 0.88;
+        if (dist > maxR) {
+          dx = (dx / dist) * maxR;
+          dy = (dy / dist) * maxR;
+        }
+        compassCoords.x = dx;
+        compassCoords.y = dy;
+        star.style.left = `${(dx / 2 + 0.5) * 100}%`;
+        star.style.top = `${(0.5 - dy / 2) * 100}%`;
         label.textContent = describeCompassState(compassCoords.x, compassCoords.y);
       }
 
@@ -1219,6 +1632,336 @@
         updateTabsUI();
         if (window.lucide) window.lucide.createIcons();
       });
+    });
+
+    function getDailyLimit() {
+      if (state.proUnlocked) return 999;
+      return MAX_DAILY_ADVICES + (state.bonusUnlockedToday ? 1 : 0);
+    }
+
+    let adTimer = null;
+    function openRewardedAdModal() {
+      const admob = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob;
+      if (admob && ADMOB_REWARDED_ID) {
+        admob.prepareRewardVideoAd({ adId: ADMOB_REWARDED_ID })
+          .then(() => admob.showRewardVideoAd())
+          .then(() => {
+            state.bonusUnlockedToday = true;
+            saveState();
+            renderAll();
+            showToast('Открыт 4-й бонусный совет!');
+          })
+          .catch(() => showToast('Реклама пока недоступна'));
+        return;
+      }
+
+      const modal = document.getElementById('adModal');
+      const claimBtn = document.getElementById('adClaimBtn');
+      const cdText = document.getElementById('adCountdownText');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      claimBtn.disabled = true;
+      let sec = 5;
+      cdText.textContent = `Награда через ${sec} сек...`;
+      clearInterval(adTimer);
+      adTimer = setInterval(() => {
+        sec--;
+        if (sec <= 0) {
+          clearInterval(adTimer);
+          cdText.textContent = 'Готово! Бонусный совет разблокирован.';
+          claimBtn.disabled = false;
+        } else {
+          cdText.textContent = `Награда через ${sec} сек...`;
+        }
+      }, 1000);
+    }
+
+    document.getElementById('rewardedAdBtn').addEventListener('click', openRewardedAdModal);
+    document.getElementById('adCancelBtn').addEventListener('click', () => {
+      clearInterval(adTimer);
+      const modal = document.getElementById('adModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+    document.getElementById('adClaimBtn').addEventListener('click', () => {
+      clearInterval(adTimer);
+      const modal = document.getElementById('adModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      state.bonusUnlockedToday = true;
+      saveState();
+      renderAll();
+      showToast('Открыт 4-й бонусный совет!');
+    });
+
+    const proModal = document.getElementById('proModal');
+    document.getElementById('proPayLink').href = PAYMENT_URL;
+    let selectedHorizon = 'day';
+    const HORIZON_LABELS = { day: 'На сегодня', week: 'На эту неделю', month: 'На месяц вперёд' };
+
+    const PERSONAL_READINGS = {
+      career: {
+        label: 'Дело и ресурсы',
+        mirror: 'Ваш вопрос указывает на точку перехода: старые подходы уже не дают прежней отдачи, а новый масштаб требует не столько усилий, сколько смены роли и правил игры.',
+        risk: 'Ловушка перфекциониста: ждать идеального момента или собирать лишние подтверждения вместо того, чтобы проверить идею на реальном рынке или в разговоре.',
+        leverage: 'Сфокусируйтесь на одном измеримом результате, который можно показать или протестировать без риска потерять всё.',
+        steps: {
+          day: ['Выделите 30 минут на один конкретный расчёт, письмо или отклик.', 'Уберите из расписания одну второстепенную задачу, создающую шум.', 'Зафиксируйте минимальный критерий успеха на этот вечер.'],
+          week: ['Проведите 2–3 живых разговора с людьми, у которых уже есть нужный вам опыт.', 'Сделайте черновой прототип или обновите своё предложение/резюме.', 'В конце недели оцените, где было больше всего энергии и отклика.'],
+          month: ['Определите финансовую или временную подушку, при которой вы чувствуете себя спокойно.', 'Поставьте 3 контрольные точки по неделям и отслеживайте факты, а не догадки.', 'Откажитесь от одного обязательства, которое тянет вас назад.']
+        },
+        mantra: 'Я проверяю путь действием, а не бесконечными расчётами в голове.'
+      },
+      relations: {
+        label: 'Связи и диалог',
+        mirror: 'Напряжение вокруг этого вопроса рождается из недосказанности: вы пытаетесь угадать чужие мотивы, вместо того чтобы опереться на собственные границы и прямые слова.',
+        risk: 'Опасность копить ожидания молча или проверять человека намёками — это создаёт дистанцию там, где нужна ясность.',
+        leverage: 'Переведите фокус с вопроса «что думает другой?» на вопрос «что я готов(а) честно предложить и принять?».',
+        steps: {
+          day: ['Сформулируйте одну короткую фразу о том, что для вас сейчас важно, без обвинений.', 'Дайте себе 10 минут тишины перед любым важным сообщением.', 'Сделайте один тёплый, но честный шаг навстречу или обозначьте границу.'],
+          week: ['Выберите спокойный момент без спешки для открытого разговора.', 'Заметьте, какие поступки человека говорят громче слов.', 'Уделите внимание своим личным интересам, чтобы не растворяться в ожидании.'],
+          month: ['Пересмотрите баланс «даю — получаю» в ваших ключевых связях.', 'Укрепляйте те отношения, где есть взаимное уважение и лёгкость.', 'Отпустите старые обиды, которые мешают видеть человека сегодняшним.']
+        },
+        mantra: 'Мои слова ясны, а границы спокойны и доброжелательны.'
+      },
+      choice: {
+        label: 'Развилка и решение',
+        mirror: 'Вы стоите на развилке, где оба варианта кажутся неидеальными. На самом деле вас тормозит не отсутствие вариантов, а желание получить гарантию там, где её не бывает.',
+        risk: 'Застревание в «вечном анализе»: чем дольше решение откладывается, тем больше энергии уходит на тревогу вместо движения.',
+        leverage: 'Разделите решение на обратимые и необратимые шаги — большинство страхов касается обратимых вещей, которые легко скорректировать.',
+        steps: {
+          day: ['Выпишите два варианта и честно отметьте, о чём вы пожалеете через год, если не попробуете.', 'Сделайте самый маленький тестовый шаг в выбранную сторону.', 'Закройте тему для сомнений хотя бы до завтрашнего утра.'],
+          week: ['Протестируйте выбранный путь в малом масштабе в течение 5–7 дней.', 'Соберите реальные факты, а не чужие страхи по поводу этого решения.', 'Назначьте точную дату, когда примете окончательный курс.'],
+          month: ['Постройте план Б на случай, если первый сценарий пойдёт медленнее.', 'Вложите основные силы в один выбранный вектор вместо распыления.', 'Отмечайте каждые 7 дней, что уже изменилось к лучшему.']
+        },
+        mantra: 'Я выбираю движение и доверяю себе в том, что справлюсь с последствиями.'
+      },
+      calm: {
+        label: 'Энергия и восстановление',
+        mirror: 'Этот вопрос пришёл из состояния перегруза. Когда внутренний бак почти пуст, даже обычные задачи начинают казаться угрозой или тупиком.',
+        risk: 'Попытка выжать из себя продуктивность силой воли — это лишь глубже загоняет в усталость и портит качество решений.',
+        leverage: 'Сначала верните телу и голове базовый покой, и только потом оценивайте ситуацию заново — половина проблем исчезнет сама.',
+        steps: {
+          day: ['Отмените или перенесите всё несрочное на сегодня без чувства вины.', 'Устройте 30 минут полной тишины без экрана и новостей.', 'Лягте спать хотя бы на 40 минут раньше обычного.'],
+          week: ['Введите один ежедневный ритуал восстановления (прогулка, тёплая ванна, музыка).', 'Ограничьте контакты или чаты, которые забирают силы.', 'Записывайте перед сном 3 вещи, которые сегодня получились хорошо.'],
+          month: ['Пересмотрите свою нагрузку и уберите хронические утечки времени.', 'Выстройте устойчивый режим сна и отдыха как главный приоритет.', 'Возвращайтесь к крупным целям только из состояния наполненности.']
+        },
+        mantra: 'Моё спокойствие — фундамент, на котором держится всё остальное.'
+      },
+      creativity: {
+        label: 'Идея и самовыражение',
+        mirror: 'Внутри вас уже есть живой импульс, но ему тесно в привычных рамках и страхе оценки. Оракул видит здесь потенциал для чего-то по-настоящему вашего.',
+        risk: 'Сравнивать свой первый черновик с чужими отполированными результатами — это самый быстрый способ потушить вдохновение.',
+        leverage: 'Отделите процесс создания от процесса критики: сегодня вы только творите и пробуете.',
+        steps: {
+          day: ['Поставьте таймер на 20 минут и сделайте самый неидеальный первый набросок.', 'Смените обстановку или послушайте необычную музыку для переключения.', 'Покажите или сохраните идею, не удаляя её сразу.'],
+          week: ['Соберите 5–7 референсов и соедините два неожиданных элемента в своей задаче.', 'Выделяйте по 15 минут утром до соцсетей только на свой проект.', 'Поделитесь наброском с одним человеком, чьему вкусу доверяете.'],
+          month: ['Доведите хотя бы одну небольшую задумку до завершённого публичного вида.', 'Сформируйте регулярный ритм творчества без выгорания.', 'Фиксируйте все искры идей в одном месте.']
+        },
+        mantra: 'Я позволяю своим идеям рождаться неидеальными, но живыми.'
+      },
+      general: {
+        label: 'Личный вектор',
+        mirror: 'Ваш запрос говорит о поиске внутренней ясности: вы чувствуете, что пора перенастроить фокус, но ждёте внешнего знака.',
+        risk: 'Искать ответы только снаружи, игнорируя собственный тихий голос и реальные ощущения от происходящего.',
+        leverage: 'Опирайтесь на сочетание вашего текущего состояния на Компасе и одного честного действия.',
+        steps: {
+          day: ['Ответьте себе честно: что одно сделает сегодняшний день прожитым не зря?', 'Сделайте это в ближайшие 2 часа без откладывания.', 'Вечером отметьте, как изменилось ваше состояние.'],
+          week: ['Выберите одну главную тему недели и держите на ней 70% внимания.', 'Уберите одно дело, которое вы делаете только по привычке.', 'Подведите итог через 7 дней в разделе «История».'],
+          month: ['Определите главный ориентир месяца и проверьте, соответствует ли ему ваш график.', 'Окружите себя людьми и идеями, которые дают ясность.', 'Двигайтесь последовательно, не требуя мгновенных чудес.']
+        },
+        mantra: 'Я вижу свой следующий шаг и спокойно делаю его.'
+      }
+    };
+
+    function detectQuestionDomain(q) {
+      const low = q.toLowerCase();
+      if (/работ|карьер|проект|бизнес|деньг|зарплат|доход|увол|заказ|клиент|финанс/.test(low)) return 'career';
+      if (/любов|отношен|семь|муж|жен|партнер|друг|ссор|разговор|люд|близк/.test(low)) return 'relations';
+      if (/выбор|решен|стоит ли|боюсь|страх|риск|сомнев|менят|переезд|бросит/.test(low)) return 'choice';
+      if (/устал|выгор|тревог|стресс|сил|здоров|сон|отдых|спокой|тяжел/.test(low)) return 'calm';
+      if (/иде|творч|вдохнов|книг|блог|создат|придума|рисова|писат/.test(low)) return 'creativity';
+      return 'general';
+    }
+
+    function synthesizePersonalAnswer(question, coords, horizon) {
+      const domain = detectQuestionDomain(question);
+      const reading = PERSONAL_READINGS[domain];
+      const stateText = describeCompassState(coords.x, coords.y);
+
+      const compassInsight = coords.x >= 0.25 && coords.y >= 0.25
+        ? 'На вашем Компасе сейчас максимум энергии и решимости — используйте этот редкий подъём, чтобы закрыть самый смелый шаг.'
+        : (coords.x <= -0.25
+          ? 'На вашем Компасе преобладает Тишина — не форсируйте события силой, дайте решению созреть через спокойное наблюдение.'
+          : (coords.y <= -0.25
+            ? 'Ваш Компас отмечает точку Сомнения — сейчас не нужно видеть всю дорогу на год вперёд, достаточно осветить только ближайший шаг.'
+            : 'Ваш Компас в точке баланса — вы способны оценить ситуацию трезво, без паники и лишней спешки.'));
+
+      return {
+        domainLabel: reading.label,
+        horizonLabel: HORIZON_LABELS[horizon] || HORIZON_LABELS.day,
+        stateText,
+        mirror: `${reading.mirror} ${compassInsight}`,
+        risk: reading.risk,
+        leverage: reading.leverage,
+        steps: reading.steps[horizon] || reading.steps.day,
+        mantra: reading.mantra
+      };
+    }
+
+    async function handlePersonalQuestionSubmit() {
+      const input = document.getElementById('personalQuestionInput');
+      const q = input.value.trim();
+      if (!q) {
+        showToast('Напишите ваш вопрос для Оракула');
+        return;
+      }
+      if (!state.proUnlocked) {
+        openProModal();
+        return;
+      }
+
+      const out = document.getElementById('personalAnswerContainer');
+      out.classList.remove('hidden');
+      out.innerHTML = `<div class="rounded-2xl bg-indigo-950/70 border border-amber-300/25 p-4 text-xs text-amber-200 animate-pulse">Оракул считывает контекст вопроса и ваш Компас состояния...</div>`;
+
+      let result = null;
+      if (AI_ORACLE_ENDPOINT) {
+        try {
+          const resp = await fetch(AI_ORACLE_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ question: q, compass: compassCoords, horizon: selectedHorizon })
+          });
+          if (resp.ok) result = await resp.json();
+        } catch (e) {}
+      }
+
+      if (!result || !result.mirror) {
+        result = synthesizePersonalAnswer(q, compassCoords, selectedHorizon);
+      }
+
+      playChime();
+      const stepsHtml = result.steps.map((st, idx) => `
+        <li class="flex items-start gap-2.5 text-xs sm:text-sm text-amber-50/90">
+          <span class="w-5 h-5 rounded-full bg-amber-300/20 border border-amber-300/40 text-amber-200 font-semibold text-[11px] flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+          <span>${st}</span>
+        </li>
+      `).join('');
+
+      out.innerHTML = `
+        <div class="card-reveal rounded-3xl bg-gradient-to-br from-[#1b1635] via-[#13142e] to-[#0b0c1d] border border-amber-300/55 p-5 sm:p-6 space-y-4 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-300/20">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-amber-300 text-indigo-950 text-xs font-bold">Персональный разбор</span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/30 text-xs">${result.domainLabel} · ${result.horizonLabel}</span>
+            </div>
+            <span class="text-xs text-indigo-200/75">Компас: ${result.stateText}</span>
+          </div>
+
+          <div class="text-xs italic text-amber-100/80 bg-white/[0.04] rounded-xl px-3.5 py-2.5 border border-white/5">
+            «${q.replace(/</g, '&lt;')}»
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div class="rounded-2xl bg-indigo-950/65 border border-amber-300/20 p-4 space-y-1.5">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">1. Зеркало ситуации</div>
+              <p class="text-xs sm:text-sm text-indigo-100/90 leading-relaxed">${result.mirror}</p>
+            </div>
+            <div class="rounded-2xl bg-indigo-950/65 border border-rose-300/20 p-4 space-y-1.5">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-rose-300">2. Скрытый риск</div>
+              <p class="text-xs sm:text-sm text-indigo-100/90 leading-relaxed">${result.risk}</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-amber-400/10 border border-amber-300/30 p-4 space-y-2.5">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">3. План действий (${result.horizonLabel.toLowerCase()})</div>
+            <p class="text-xs text-amber-100/85">${result.leverage}</p>
+            <ul class="space-y-2 pt-1">${stepsHtml}</ul>
+          </div>
+
+          <div class="text-center pt-1">
+            <div class="text-[11px] uppercase tracking-widest text-amber-300/70 mb-1">Якорь фокуса</div>
+            <p class="font-serif-display italic text-lg sm:text-xl text-amber-100">«${result.mantra}»</p>
+          </div>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('.horizon-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedHorizon = btn.dataset.horizon;
+        document.querySelectorAll('.horizon-btn').forEach(b => {
+          const active = b.dataset.horizon === selectedHorizon;
+          b.className = active
+            ? 'horizon-btn px-3 py-1 rounded-full bg-amber-300 text-indigo-950 font-semibold transition'
+            : 'horizon-btn px-3 py-1 rounded-full glass-panel text-indigo-200/80 hover:text-white transition';
+        });
+      });
+    });
+
+    document.getElementById('askPersonalToggleBtn').addEventListener('click', () => {
+      if (!state.proUnlocked) {
+        openProModal();
+        return;
+      }
+      const panel = document.getElementById('personalQuestionPanel');
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        document.getElementById('personalQuestionInput').focus();
+      }
+      if (window.lucide) window.lucide.createIcons();
+    });
+    document.getElementById('closePersonalBtn').addEventListener('click', () => {
+      document.getElementById('personalQuestionPanel').classList.add('hidden');
+    });
+    document.getElementById('submitPersonalBtn').addEventListener('click', handlePersonalQuestionSubmit);
+    document.getElementById('personalQuestionInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handlePersonalQuestionSubmit();
+    });
+
+    document.getElementById('spreadModeBtn').addEventListener('click', runProSpread);
+    document.getElementById('proBtn').addEventListener('click', openProModal);
+    document.getElementById('proCloseBtn').addEventListener('click', () => {
+      proModal.classList.add('hidden');
+      proModal.classList.remove('flex');
+    });
+    function syncProModalUI() {
+      const form = document.getElementById('proCodeForm');
+      const status = document.getElementById('proActiveStatus');
+      if (form && status) {
+        form.classList.toggle('hidden', state.proUnlocked);
+        status.classList.toggle('hidden', !state.proUnlocked);
+      }
+    }
+
+    document.getElementById('proActivateBtn').addEventListener('click', () => {
+      const inp = document.getElementById('proCodeInput');
+      const code = inp.value.trim().toUpperCase();
+      if (!code) {
+        showToast('Введите код активации');
+        return;
+      }
+      if (VALID_PRO_CODES.includes(code)) {
+        state.proUnlocked = true;
+        saveState();
+        inp.value = '';
+        syncProModalUI();
+        renderAll();
+        proModal.classList.add('hidden');
+        proModal.classList.remove('flex');
+        showToast('Pro-доступ успешно активирован!');
+      } else {
+        showToast('Неверный код активации');
+      }
+    });
+
+    document.getElementById('proDeactivateBtn').addEventListener('click', () => {
+      state.proUnlocked = false;
+      saveState();
+      syncProModalUI();
+      renderAll();
+      showToast('Pro-режим отключён');
     });
 
     renderAll();
