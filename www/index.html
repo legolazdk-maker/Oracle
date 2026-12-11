@@ -363,7 +363,7 @@
           <div id="proCodeForm" class="pt-2 border-t border-white/10 space-y-2">
             <label for="proCodeInput" class="block text-[11px] text-indigo-200/75">Уже оплатили? Введите код активации:</label>
             <div class="flex gap-2">
-              <input id="proCodeInput" type="text" placeholder="ORACLE-PRO-2026" class="flex-1 bg-indigo-950/85 border border-amber-300/25 focus:border-amber-300/60 rounded-xl px-3 py-2 text-xs text-amber-50 uppercase placeholder-indigo-200/35 focus:outline-none" />
+              <input id="proCodeInput" type="text" placeholder="ORC-XXXX-XXXX" class="flex-1 bg-indigo-950/85 border border-amber-300/25 focus:border-amber-300/60 rounded-xl px-3 py-2 text-xs text-amber-50 uppercase placeholder-indigo-200/35 focus:outline-none" />
               <button id="proActivateBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-300/35 transition shrink-0">
                 Активировать
               </button>
@@ -397,7 +397,7 @@
     // Вставьте сюда URL вашего Cloudflare Worker (или другого бэкенда) для создания счетов Telegram Stars
     const STARS_API_URL = 'https://oracle-iota-mocha.vercel.app/api/oracle';
     // Список рабочих кодов активации (выдавайте их покупателям после оплаты)
-    const VALID_PRO_CODES = ['ORACLE-PRO-2026', 'ORACLE-GOLD-777', 'STAR-KEY-01', 'STAR-KEY-02'];
+    // Pro codes are validated server-side (1 code = 1 activation)
 
     const CATEGORIES = [
       { id: 'all', label: 'Все сферы' },
@@ -1991,24 +1991,33 @@
       }
     });
 
-    document.getElementById('proActivateBtn').addEventListener('click', () => {
+    document.getElementById('proActivateBtn').addEventListener('click', async () => {
       const inp = document.getElementById('proCodeInput');
       const code = inp.value.trim().toUpperCase();
       if (!code) {
         showToast('Введите код активации');
         return;
       }
-      if (VALID_PRO_CODES.includes(code)) {
-        state.proUnlocked = true;
-        saveState();
-        inp.value = '';
-        syncProModalUI();
-        renderAll();
-        proModal.classList.add('hidden');
-        proModal.classList.remove('flex');
-        showToast('Pro-доступ успешно активирован!');
-      } else {
-        showToast('Неверный код активации');
+      try {
+        const resp = await fetch(`${STARS_API_URL.replace(/\/$/, '')}?action=activate-code`, {
+          method: 'POST',
+          body: JSON.stringify({ code })
+        });
+        const data = await resp.json();
+        if (data && data.ok) {
+          state.proUnlocked = true;
+          saveState();
+          inp.value = '';
+          syncProModalUI();
+          renderAll();
+          proModal.classList.add('hidden');
+          proModal.classList.remove('flex');
+          showToast('Pro-доступ успешно активирован!');
+        } else {
+          showToast((data && data.error) || 'Неверный или уже использованный код');
+        }
+      } catch (e) {
+        showToast('Ошибка соединения с сервером активации');
       }
     });
 
