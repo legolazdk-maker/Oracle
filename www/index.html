@@ -395,7 +395,7 @@
     // Опционально: URL вашего сервера/API (OpenAI/Gemini), если захотите подключить живую нейросеть
     const AI_ORACLE_ENDPOINT = '';
     // Вставьте сюда URL вашего Cloudflare Worker (или другого бэкенда) для создания счетов Telegram Stars
-    const STARS_API_URL = 'https://oracle-pay.legolazdk.workers.dev';
+    const STARS_API_URL = 'https://oracle-iota-mocha.vercel.app/api/oracle';
     // Список рабочих кодов активации (выдавайте их покупателям после оплаты)
     const VALID_PRO_CODES = ['ORACLE-PRO-2026', 'ORACLE-GOLD-777', 'STAR-KEY-01', 'STAR-KEY-02'];
 
@@ -1964,7 +1964,7 @@
       }
       try {
         const userId = tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.id : 0;
-        const resp = await fetch(`${STARS_API_URL.replace(/\/$/, '')}/?action=create-invoice`, {
+        const resp = await fetch(`${STARS_API_URL.replace(/\/$/, '')}?action=create-invoice`, {
           method: 'POST',
           body: JSON.stringify({ userId })
         });
