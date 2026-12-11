@@ -21,6 +21,41 @@ module.exports = async (req, res) => {
 
   const action = (req.query && req.query.action) || '';
 
+  if (action === 'activate-code' && req.method === 'POST') {
+    const code = String(body.code || '').trim().toUpperCase();
+    if (!code) return res.status(200).json({ ok: false, error: 'Введите код активации' });
+
+    const REDIS_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+    const REDIS_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+    if (!REDIS_URL || !REDIS_TOKEN) {
+      return res.status(200).json({ ok: false, error: 'База кодов не подключена на сервере' });
+    }
+
+    const redisCmd = async (args) => {
+      const r = await fetch(REDIS_URL, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${REDIS_TOKEN}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(args),
+      });
+      return r.json();
+    };
+
+    const seeded = await redisCmd(['SET', 'oracle_codes_seeded', '1', 'NX']);
+    if (seeded && seeded.result === 'OK') {
+      const list = (process.env.PRO_CODES || '').split(',').map((s) => s.trim().toUpperCase()).filter(Boolean);
+      if (list.length) await redisCmd(['SADD', 'oracle_valid_codes', ...list]);
+    }
+
+    const removed = await redisCmd(['SREM', 'oracle_valid_codes', code]);
+    if (removed && removed.result === 1) {
+      return res.status(200).json({ ok: true });
+    }
+    return res.status(200).json({ ok: false, error: 'Неверный или уже использованный код' });
+  }
+
   if (action === 'create-invoice' && req.method === 'POST') {
     const result = await tgApi('createInvoiceLink', {
       title: 'Оракул Дня — Pro доступ',
